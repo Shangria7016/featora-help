@@ -2181,7 +2181,7 @@ pub async fn get_key(sync: bool) -> String {
         options.remove("key").unwrap_or_default()
     };
     if key.is_empty() {
-        key = config::RS_PUB_KEY.to_owned();
+        key = FEATORA_KEY.to_owned();
     }
     key
 }
@@ -2515,7 +2515,18 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+// Featora Help: this build's own name, rendezvous/relay server and server public key.
+pub const FEATORA_APP_NAME: &str = "FeatoraHelp";
+pub const FEATORA_SERVER: &str = "help.featora.com";
+pub const FEATORA_KEY: &str = "WwqtQkwzOVrBwNuaM6Osvn0KY1Ut3OgZIoaMG7nY7Uo=";
+
+fn apply_featora_defaults() {
+    *config::APP_NAME.write().unwrap() = FEATORA_APP_NAME.to_owned();
+    *config::PROD_RENDEZVOUS_SERVER.write().unwrap() = FEATORA_SERVER.to_owned();
+}
+
 pub fn load_custom_client() {
+    apply_featora_defaults();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2614,6 +2625,7 @@ pub fn get_dst_align_rgba() -> usize {
 }
 
 pub fn read_custom_client(config: &str) {
+    apply_featora_defaults();
     let Ok(data) = decode64(config) else {
         log::error!("Failed to decode custom client config");
         return;
