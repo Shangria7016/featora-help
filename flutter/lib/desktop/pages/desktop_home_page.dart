@@ -291,6 +291,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildPasswordBoard2(BuildContext context, ServerModel model) {
     RxBool refreshHover = false.obs;
     RxBool editHover = false.obs;
+    RxBool copyHover = false.obs;
     final textColor = Theme.of(context).textTheme.titleLarge?.color;
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
@@ -340,6 +341,32 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           ).workaroundFreezeLinuxMint(),
                         ),
                       ),
+                      if (showOneTime)
+                        InkWell(
+                          child: Tooltip(
+                            message: translate('Copy ID and password'),
+                            child: Obx(
+                              () => Icon(
+                                Icons.copy,
+                                color: copyHover.value
+                                    ? textColor
+                                    : Color(0xFFDDDDDD),
+                                size: 20,
+                              ).marginOnly(right: 8, top: 4),
+                            ),
+                          ),
+                          onTap: () {
+                            final passwd = model.serverPasswd.text;
+                            if (passwd.isEmpty || passwd.contains('...')) {
+                              return;
+                            }
+                            Clipboard.setData(ClipboardData(
+                                text:
+                                    '${translate("ID")}: ${model.serverId.text}\n${translate("Password")}: $passwd'));
+                            showToast(translate("Copied"));
+                          },
+                          onHover: (value) => copyHover.value = value,
+                        ),
                       if (showOneTime)
                         AnimatedRotationWidget(
                           onPressed: () => bind.mainUpdateTemporaryPassword(),
