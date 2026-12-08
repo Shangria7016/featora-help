@@ -2516,7 +2516,7 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 // Featora Help: this build's own name, rendezvous/relay server and server public key.
-pub const FEATORA_APP_NAME: &str = "FeatoraHelp";
+pub const FEATORA_APP_NAME: &str = "FRemote";
 pub const FEATORA_SERVER: &str = "help.featora.com";
 pub const FEATORA_KEY: &str = "WwqtQkwzOVrBwNuaM6Osvn0KY1Ut3OgZIoaMG7nY7Uo=";
 
