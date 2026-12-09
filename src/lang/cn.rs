@@ -835,5 +835,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("unicode-input-tip", "捕获 KeePassXC 自动输入等工具发送的 Unicode 文本。需要使用输入源 1。"),
         ("Remote terminal access requires an active desktop session", "访问远程终端需要一个活动的桌面会话"),
         ("Copy ID and password", "复制 ID 和密码"),
+        ("Show", "显示"),
+        ("Hide", "隐藏"),
     ].iter().cloned().collect();
 }

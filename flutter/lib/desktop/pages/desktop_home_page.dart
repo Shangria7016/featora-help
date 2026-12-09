@@ -943,6 +943,9 @@ void setPasswordDialog({VoidCallback? notEmptyCallback}) async {
       (await bind.mainGetCommon(key: "permanent-password-set")) == "true";
   final presetPassword = permanentPasswordSet && !localPasswordSet;
   var canSubmit = false;
+  // Featora: eye buttons to show or hide what is typed in the two boxes.
+  var obscure0 = true;
+  var obscure1 = true;
   final RxString rxPass = "".obs;
   final rules = [
     DigitValidationRule(),
@@ -1022,10 +1025,20 @@ void setPasswordDialog({VoidCallback? notEmptyCallback}) async {
               children: [
                 Expanded(
                   child: TextField(
-                    obscureText: true,
+                    obscureText: obscure0,
                     decoration: InputDecoration(
                         labelText: translate('Password'),
-                        errorText: errMsg0.isNotEmpty ? errMsg0 : null),
+                        errorText: errMsg0.isNotEmpty ? errMsg0 : null,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                              obscure0
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                              size: 20),
+                          tooltip: translate(obscure0 ? 'Show' : 'Hide'),
+                          onPressed: () =>
+                              setState(() => obscure0 = !obscure0),
+                        )),
                     controller: p0,
                     autofocus: true,
                     onChanged: (value) {
@@ -1052,10 +1065,20 @@ void setPasswordDialog({VoidCallback? notEmptyCallback}) async {
               children: [
                 Expanded(
                   child: TextField(
-                    obscureText: true,
+                    obscureText: obscure1,
                     decoration: InputDecoration(
                         labelText: translate('Confirmation'),
-                        errorText: errMsg1.isNotEmpty ? errMsg1 : null),
+                        errorText: errMsg1.isNotEmpty ? errMsg1 : null,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                              obscure1
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                              size: 20),
+                          tooltip: translate(obscure1 ? 'Show' : 'Hide'),
+                          onPressed: () =>
+                              setState(() => obscure1 = !obscure1),
+                        )),
                     controller: p1,
                     onChanged: (value) {
                       setState(() {
